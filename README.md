@@ -62,6 +62,8 @@ pnpm add dsh-pet-codex   # 或 file: 指向本地打包的 .tgz
 
 ## 开发
 
+依赖全部来自 npm registry（`@deepseek-ai/*` 均为发布版），克隆后无需 DSH 源码即可独立构建：
+
 ```bash
 pnpm install
 pnpm build        # tsc -b && tsdown → lib/
