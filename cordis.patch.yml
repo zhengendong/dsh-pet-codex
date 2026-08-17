@@ -1,0 +1,9 @@
+# dsh-pet-codex bundle patch: inserts the open-source ability layer (no
+# figures shipped). It scans your local Codex CLI directory
+# (~/.codex/pets) and your DSH user directory ($DSH_HOME/dsh-pet/pets) for
+# v2-format pets and renders them as a transparent floating window that
+# reflects DSH session activity. A 'sync from Codex' button in the pet
+# settings card copies the latest Codex pets into your DSH user directory.
+- insert:
+    - id: pet-codex
+      name: 'dsh-pet-codex'

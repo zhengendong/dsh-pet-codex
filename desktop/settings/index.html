@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>桌面宠物设置</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: #1c1c22;
+      color: #eee;
+      font-family: system-ui, 'Segoe UI', sans-serif;
+      font-size: 13px;
+      height: 100%;
+      overflow: hidden;
+    }
+    #app { padding: 16px; }
+    h1 { font-size: 15px; font-weight: 600; margin-bottom: 14px; color: #fff; }
+    .row { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .row > label { flex: 0 0 88px; opacity: 0.9; }
+    .row > .control { flex: 1; display: flex; align-items: center; gap: 8px; }
+    .row .val { min-width: 40px; text-align: right; opacity: 0.7; font-variant-numeric: tabular-nums; }
+    input[type="range"] { flex: 1; accent-color: #4f8cff; }
+    input[type="text"], select {
+      flex: 1; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2);
+      color: #eee; border-radius: 6px; padding: 6px 8px; font-size: 13px; outline: none;
+    }
+    input[type="checkbox"] { width: 16px; height: 16px; accent-color: #4f8cff; }
+    .hint { font-size: 11px; opacity: 0.5; margin: -8px 0 12px 98px; }
+    .foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.1); }
+    button { font-size: 13px; padding: 6px 16px; border-radius: 7px; border: none; cursor: pointer; }
+    .save { background: #4f8cff; color: #fff; }
+    .discard { background: transparent; color: #bbb; border: 1px solid rgba(255,255,255,0.25); }
+    #status { font-size: 12px; margin-top: 10px; text-align: right; min-height: 16px; }
+    #status.ok { color: #6fcf97; }
+    #status.err { color: #eb5757; }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <h1>桌面宠物设置</h1>
+
+    <div class="row">
+      <label>显示宠物</label>
+      <div class="control"><input type="checkbox" id="enabled"></div>
+    </div>
+
+    <div class="row">
+      <label>尺寸</label>
+      <div class="control">
+        <input type="range" id="size" min="120" max="250" step="1">
+        <span class="val" id="sizeVal">200px</span>
+      </div>
+    </div>
+
+    <div class="row">
+      <label>宠物</label>
+      <select id="petId"></select>
+    </div>
+
+    <div class="row">
+      <label>置顶显示</label>
+      <div class="control"><input type="checkbox" id="alwaysOnTop"></div>
+    </div>
+
+    <div class="row">
+      <label>记住位置</label>
+      <div class="control"><input type="checkbox" id="rememberPosition"></div>
+    </div>
+    <div class="hint">拖动宠物后，下次启动停在原处</div>
+
+    <div class="foot">
+      <button class="discard" id="discard">放弃</button>
+      <button class="save" id="save">保存</button>
+    </div>
+    <div id="status"></div>
+  </div>
+  <script src="./settings.js"></script>
+</body>
+</html>

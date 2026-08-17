@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title></title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: transparent !important;
+      overflow: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    /* Positioned wrapper: anchors the sprite at the window bottom and the
+       status bubble just above it, so both move together while dragging. */
+    #pet {
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      transform: translateX(-50%);
+      background: transparent !important;
+    }
+    #stage {
+      display: block;
+      background: transparent !important;
+      image-rendering: pixelated;
+    }
+    #bubble {
+      position: absolute;
+      bottom: calc(100% + 6px);
+      left: 50%;
+      transform: translateX(-50%);
+      white-space: nowrap;
+      max-width: 240px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      background: rgba(0, 0, 0, 0.78);
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 12px;
+      line-height: 1.4;
+      font-family: system-ui, 'Segoe UI', sans-serif;
+      text-align: center;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      z-index: 1;
+    }
+    #bubble.show { opacity: 1; }
+
+    /* Right-click settings menu. The window is taller than the sprite, so the
+       menu can overlay the transparent band above the pet and spill over the
+       window edge — acceptable for a quick settings surface. */
+    #menu {
+      position: absolute;
+      left: 50%;
+      bottom: calc(100% + 6px);
+      transform: translateX(-50%);
+      min-width: 180px;
+      background: rgba(28, 28, 34, 0.96);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      padding: 6px;
+      color: #eee;
+      font-family: system-ui, 'Segoe UI', sans-serif;
+      font-size: 12px;
+      z-index: 10;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.5);
+      display: none;
+    }
+    #menu.open { display: block; }
+    #menu .title { font-size: 12px; font-weight: 600; padding: 4px 8px 6px; opacity: 0.8; }
+    #menu .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 5px 8px; }
+    #menu .row label { flex: 1; }
+    #menu input[type="range"] { width: 90px; accent-color: #4f8cff; }
+    #menu input[type="text"] { width: 90px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2); color: #eee; border-radius: 5px; padding: 3px 6px; font-size: 12px; }
+    #menu select { width: 100px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2); color: #eee; border-radius: 5px; padding: 3px 6px; font-size: 12px; }
+    #menu .checkbox { width: 15px; height: 15px; accent-color: #4f8cff; }
+    #menu .sep { height: 1px; background: rgba(255,255,255,0.1); margin: 5px 4px; }
+    #menu .foot { display: flex; justify-content: flex-end; gap: 6px; padding: 6px 8px 2px; }
+    #menu button { font-size: 12px; padding: 4px 12px; border-radius: 6px; border: none; cursor: pointer; }
+    #menu .save { background: #4f8cff; color: #fff; }
+    #menu .discard { background: transparent; color: #ccc; border: 1px solid rgba(255,255,255,0.25); }
+  </style>
+</head>
+<body>
+  <div id="pet">
+    <canvas id="stage"></canvas>
+    <div id="bubble"></div>
+  </div>
+  <div id="menu"></div>
+  <script src="./renderer.js"></script>
+</body>
+</html>

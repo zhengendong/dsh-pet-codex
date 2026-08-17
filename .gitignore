@@ -1,0 +1,17 @@
+# dependencies / build output
+node_modules/
+lib/
+dist/
+
+# npm tarballs
+*.tgz
+
+# OS / editor
+Thumbs.db
+.DS_Store
+*.swp
+.idea/
+.vscode/
+
+# runtime captures
+desktop-capture-*.png

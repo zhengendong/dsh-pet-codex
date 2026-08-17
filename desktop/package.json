@@ -1,0 +1,7 @@
+{
+  "name": "dsh-pet-codex-desktop",
+  "description": "Desktop half of dsh-pet-codex: the Electron floating pet window, launched by the host plugin.",
+  "version": "0.1.0",
+  "private": true,
+  "main": "main/index.js"
+}

@@ -1,0 +1,89 @@
+{
+  "name": "dsh-pet-codex",
+  "description": "Open-source ability layer for dsh-pet: a transparent floating pet window driven by DSH session activity. Ships no figures. Discovers pets from your local Codex CLI directory (~/.codex/pets) and your DSH user directory ($DSH_HOME/dsh-pet/pets). Drop a v2-format pet directory (pet.json + 1536x2288 spritesheet.webp) in either location and the settings card will pick it up. Includes a 'sync from Codex' button in the pet settings card to copy the latest Codex pets into your DSH user directory.",
+  "version": "0.1.0",
+  "private": false,
+  "type": "module",
+  "engines": {
+    "node": "^22.19.0 || >=24.0.0"
+  },
+  "main": "lib/index.mjs",
+  "exports": {
+    ".": {
+      "default": "./lib/index.mjs"
+    },
+    "./client": {
+      "default": "./lib/client.mjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/**/*.js",
+    "lib/**/*.mjs",
+    "lib/**/*.js.map",
+    "src",
+    "cordis.patch.yml",
+    "assets",
+    "!assets/pets/**",
+    "desktop",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "dsh",
+    "desktop-pet",
+    "codex",
+    "transparent-window",
+    "electron"
+  ],
+  "homepage": "https://github.com/zhengendong/dsh-pet-codex",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zhengendong/dsh-pet-codex.git"
+  },
+  "bugs": {
+    "url": "https://github.com/zhengendong/dsh-pet-codex/issues"
+  },
+  "license": "Apache-2.0",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-runtime",
+        "@deepseek-ai/dsh-client-connection",
+        "@deepseek-ai/dsh-client-ui-settings"
+      ],
+      "platform": "web"
+    }
+  },
+  "peerDependencies": {
+    "electron": ">=28"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "link:D:/deepseek-harness/vendor/cordis",
+    "@deepseek-ai/dsh-client-connection": "link:D:/deepseek-harness/apps/cli/node_modules/@deepseek-ai/dsh-client-connection",
+    "@deepseek-ai/dsh-client-runtime": "link:D:/deepseek-harness/apps/cli/node_modules/@deepseek-ai/dsh-cordis-client-runner/node_modules/@deepseek-ai/dsh-client-runtime",
+    "@deepseek-ai/dsh-client-ui-settings": "link:D:/deepseek-harness/apps/cli/node_modules/@deepseek-ai/dsh-client-ui-agent-preset/node_modules/@deepseek-ai/dsh-client-ui-settings",
+    "@deepseek-ai/dsh-client-ui-slots": "link:D:/deepseek-harness/apps/cli/node_modules/@deepseek-ai/dsh-cordis-client-runner/node_modules/@deepseek-ai/dsh-client-ui-slots",
+    "@deepseek-ai/dsh-home-paths": "link:D:/deepseek-harness/apps/cli/node_modules/@deepseek-ai/dsh-home-paths",
+    "@deepseek-ai/dsh-host-webserver": "link:D:/deepseek-harness/apps/cli/node_modules/@deepseek-ai/dsh-host-webserver",
+    "@deepseek-ai/dsh-session": "link:D:/deepseek-harness/apps/cli/node_modules/@deepseek-ai/dsh-session",
+    "@deepseek-ai/dsh-settings": "link:D:/deepseek-harness/apps/cli/node_modules/@deepseek-ai/dsh-settings",
+    "@deepseek-ai/schemastery": "link:D:/deepseek-harness/apps/cli/node_modules/@deepseek-ai/dsh-host-webserver/node_modules/@deepseek-ai/schemastery",
+    "@types/node": "^22.20.0",
+    "@types/react": "~18.3.1",
+    "@types/react-dom": "~18.3.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "tsdown": "^0.22.2",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.8"
+  },
+  "scripts": {
+    "build": "tsc -b && tsdown",
+    "test": "vitest run",
+    "typecheck": "tsc -b --pretty false"
+  }
+}
