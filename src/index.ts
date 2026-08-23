@@ -175,9 +175,9 @@ export function apply(ctx: Context, config: PetConfig = {}): void {
     }, 'dsh-pet-codex: restart route')
 
     // Sync endpoint: copies every valid Codex pet into the persistent DSH
-    // user store, rescans the roster, and re-broadcasts. The web settings card
-    // calls this from its "从 Codex 同步" button; after a successful sync the
-    // window starts if a pet became available.
+    // user store, rescans the roster, re-broadcasts, and restarts the desktop
+    // window so the running pet reloads its atlas. The web settings card calls
+    // this from its "从 Codex 同步" button.
     const syncRoute: WebRoute = {
       kind: 'exact',
       path: `${PET_API_PREFIX}/sync-codex`,
@@ -188,6 +188,16 @@ export function apply(ctx: Context, config: PetConfig = {}): void {
           return
         }
         void service.syncFromCodex().then((result) => {
+          // A successful sync rewrites the pet files on disk; restart the
+          // desktop window so the running pet reloads its atlas instead of
+          // keeping the image it loaded at boot.
+          if (result.copied.length > 0) {
+            const cfg = sectionToConfig(current(), petConfig)
+            if (cfg.enabled) {
+              stopDesktop()
+              startDesktop(cfg.size ?? 200, resolvePetId(cfg.petId ?? ''))
+            }
+          }
           res.writeHead(200, { 'content-type': 'application/json; charset=utf-8' })
           res.end(JSON.stringify({ ok: true, ...result }))
         }, (e) => {
