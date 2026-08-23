@@ -23,7 +23,7 @@ import { createElement, useState } from 'react'
 // this plugin can register a card into it without depending on that package.
 declare module '@deepseek-ai/dsh-client-ui-slots' {
   interface SlotMap {
-    'settings.plugin.item': { kind: 'list'; scope: 'root'; owner: { children?: never } }
+    'settings.plugin.item': { kind: 'keyed'; scope: 'root'; owner: { children?: never } }
   }
 }
 
@@ -377,8 +377,7 @@ export function apply(ctx: ClientContext): void {
 
   ctx.slots.inject('settings.plugin.item', () => ctx.slots.register({
     name: 'settings.plugin.item',
-    id: 'pet-codex-settings',
-    order: 30,
+    key: PET_SETTINGS_NS,
     inject: () => ({ hooks: { petSettingsCard: store }, ...actions, syncCodex }),
   }, (props: unknown) => {
     const face = props as {
